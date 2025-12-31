@@ -1,0 +1,125 @@
+# SwiftLint Configuration for Ohana Note
+# Enforces Swift best practices and CloudKit/Swift Data patterns
+
+# Paths to include/exclude
+included:
+  - ohana-note
+excluded:
+  - Pods
+  - ohana-noteTests
+  - ohana-noteUITests
+  - ohana-note.xcodeproj
+
+# Rule Configuration
+opt_in_rules:
+  - explicit_init
+  - explicit_type_interface
+  - fatal_error_message
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - multiline_parameters
+  - overridden_super_call
+  - redundant_nil_coalescing
+  - sorted_imports
+  - unneeded_parentheses_in_closure_argument
+
+disabled_rules:
+  - todo # Allow TODOs during development
+  - explicit_type_interface # SwiftUI uses type inference extensively
+  - implicit_optional_initialization # Explicitly setting to nil is clearer
+
+# Custom Rules
+custom_rules:
+  # CloudKit Compatibility Rules
+
+  cloudkit_optional_relationship:
+    name: "CloudKit Optional Relationship"
+    message: "All @Relationship properties must be optional for CloudKit compatibility"
+    regex: '@Relationship.*\n\s*var\s+\w+:\s*\[?\w+\]?(?!\?)\s*='
+    severity: error
+
+  cloudkit_default_value:
+    name: "CloudKit Default Value"
+    message: "All non-optional properties in @Model classes must have default values for CloudKit"
+    regex: '@Model[\s\S]*?var\s+\w+:\s*(?:String|Int|Double|Bool|Date|UUID)(?!\?)\s*(?!=)'
+    severity: warning
+
+  # Swift Data Best Practices
+
+  model_final_class:
+    name: "Model Should Be Final"
+    message: "@Model classes should be marked as 'final' for performance"
+    regex: '@Model\n(?!.*final).*class\s+\w+'
+    severity: warning
+
+  # Translation Pattern Enforcement
+
+  translation_method_naming:
+    name: "Translation Method Naming"
+    message: "Translation accessor methods should follow pattern: title(for:), notes(for:), setTitle(_:for:)"
+    regex: 'func\s+(get|set)[A-Z]\w*Translation'
+    severity: warning
+
+  # Testing Requirements
+
+  missing_unit_test:
+    name: "Missing Unit Test"
+    message: "New service methods should have corresponding unit tests"
+    regex: 'class\s+\w+Service.*\{[\s\S]*?func\s+(?!test)\w+\('
+    severity: warning
+
+# Rule Settings
+force_cast: error
+force_try: error
+force_unwrapping: error
+implicitly_unwrapped_optional: error
+
+line_length:
+  warning: 150
+  error: 200
+  ignores_function_declarations: true
+  ignores_comments: true
+
+file_length:
+  warning: 500
+  error: 1000
+
+function_body_length:
+  warning: 60
+  error: 100
+
+type_body_length:
+  warning: 300
+  error: 500
+
+cyclomatic_complexity:
+  warning: 10
+  error: 20
+
+nesting:
+  type_level:
+    warning: 2
+
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  max_length:
+    warning: 50
+    error: 60
+  excluded:
+    - id
+    - en
+    - zh
+    - es
+    - ja
+    - ko
+
+type_name:
+  excluded:
+    - ohana_noteApp # Xcode-generated app entry point
+
+# Analyzer Rules (require compilation)
+analyzer_rules:
+  - unused_declaration
+  - unused_import

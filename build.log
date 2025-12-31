@@ -1,0 +1,27 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme ohana-note -destination "platform=iOS Simulator,name=iPhone 16 Pro" clean build
+
+2025-11-02 12:55:35.314 xcodebuild[3930:7185668] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2025-11-02 12:56:35.426 xcodebuild[3930:7185668] Writing error result bundle to /var/folders/vp/rznd3k4n08s_yql5dlqvxc2m0000gn/T/ResultBundle_2025-02-11_12-56-0035.xcresult
+xcodebuild: error: Unable to find a device matching the provided destination specifier:
+		{ platform:iOS Simulator, OS:latest, name:iPhone 16 Pro }
+
+	The requested device could not be found because no available devices matched the request.
+
+	Available destinations for the "ohana-note" scheme:
+		{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:00006034-001C50EA2262001C, name:My Mac }
+		{ platform:iOS, arch:arm64, id:00008130-000E68890140001C, name:iTJ }
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+		{ platform:visionOS Simulator, arch:arm64, variant:Designed for [iPad,iPhone], id:B9DB070C-8B59-4856-B8A3-2A6B53B35483, OS:2.0, name:Apple Vision Pro }
+		{ platform:iOS Simulator, arch:arm64, id:165077EA-5346-4842-B3FD-79ED74B0A15F, OS:26.0.1, name:iPad (A16) }
+		{ platform:iOS Simulator, arch:arm64, id:19D38F15-590F-4C89-B9FC-5F1D8D46F3A9, OS:26.0.1, name:iPad Air 11-inch (M3) }
+		{ platform:iOS Simulator, arch:arm64, id:EBF9EE20-B4DE-47EB-933E-5C12390AF57E, OS:26.0.1, name:iPad Air 13-inch (M3) }
+		{ platform:iOS Simulator, arch:arm64, id:90834B7A-AD1C-4B29-A014-E5ABD6E2A57B, OS:26.0.1, name:iPad Pro 11-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:30F965E9-3446-4A82-A425-46C891176D39, OS:26.0.1, name:iPad Pro 13-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:1EECA1D6-7BC8-4095-A3FE-C8E7D8B2E64A, OS:26.0.1, name:iPad mini (A17 Pro) }
+		{ platform:iOS Simulator, arch:arm64, id:ED548DD8-80EE-4171-A499-225F903750C9, OS:26.0.1, name:iPhone 16e }
+		{ platform:iOS Simulator, arch:arm64, id:0E0A96B4-92B7-4938-9C01-6C29391B1E60, OS:26.0.1, name:iPhone 17 }
+		{ platform:iOS Simulator, arch:arm64, id:EE5F0E01-300A-4A0B-9F97-1D91A21F7343, OS:26.0.1, name:iPhone 17 Pro }
+		{ platform:iOS Simulator, arch:arm64, id:351A1DA9-420C-41A4-8CFE-6675C2C5D228, OS:26.0.1, name:iPhone 17 Pro Max }
+		{ platform:iOS Simulator, arch:arm64, id:EA9009EB-4B80-41A6-991B-A6A320A840F9, OS:26.0.1, name:iPhone Air }
